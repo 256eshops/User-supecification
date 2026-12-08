@@ -1,0 +1,711 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for workspace sync.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Root specification project holding intake scope, triggered discovery branches, approval status, handoff review, and pilot metrics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "clientContact": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["Discovery", "Drafting", "Client Review", "Approved", "Handoff Complete"]
+        },
+        "activeRevision": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "triggeredBranches": {
+          "type": "array",
+          "description": "Bounded list (max 7) of triggered follow-up branch IDs."
+        },
+        "problemStatement": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "currentProcess": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "expectedOutcome": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "baselineAndTarget": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "firstReleaseScope": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "exclusions": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "userGroups": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "processOwner": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "clientApprover": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "engineeringReviewer": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "budgetAndTiming": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sampleArtifacts": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "operatingConstraints": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "launchAndTestingPlan": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "handoffReviewer": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "handoffDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "handoffStatus": {
+          "type": "string",
+          "enum": ["Pending", "Ready for design", "Follow-up required"]
+        },
+        "handoffGaps": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "handoffTechDecisions": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "handoffChecklistDone": {
+          "type": "array",
+          "description": "Bounded list (max 6) of completed engineering handoff check IDs."
+        },
+        "pilotDaysToApproval": {
+          "type": "number"
+        },
+        "pilotInterviewerHours": {
+          "type": "number"
+        },
+        "pilotBlockingGapsCount": {
+          "type": "number"
+        },
+        "pilotNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "stage", "activeRevision", "createdAt", "updatedAt"]
+    },
+    "TopicResponse": {
+      "title": "TopicResponse",
+      "description": "Guided interview answer or inapplicability record for a core or triggered branch topic.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Unanswered", "Confirmed", "Inapplicable"]
+        },
+        "answer": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "sourceRef": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "reasonIfInapplicable": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "confirmedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "topicId", "status", "createdAt", "updatedAt"]
+    },
+    "InterviewRecord": {
+      "title": "InterviewRecord",
+      "description": "Client interview session record with participants, evidence, confirmed facts, and follow-up items.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^INT-[0-9]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "participants": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "workflowDiscussed": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "evidenceReviewed": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "confirmedFacts": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "questionsConflicts": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "correctionsNext": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "code", "date", "participants", "createdAt", "updatedAt"]
+    },
+    "WorkflowRecord": {
+      "title": "WorkflowRecord",
+      "description": "Essential client workflow with trigger, steps, state transitions, failures, and recovery actions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^WF-[0-9]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "trigger": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "actorsAndSystems": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "steps": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "statuses": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "failurePaths": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "recovery": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "outcome": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "code", "name", "createdAt", "updatedAt"]
+    },
+    "AccessRule": {
+      "title": "AccessRule",
+      "description": "Role and record-group permission rule in the access matrix.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "recordArea": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "allowedActions": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "conditions": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "role", "recordArea", "createdAt", "updatedAt"]
+    },
+    "Requirement": {
+      "title": "Requirement",
+      "description": "Testable requirement item traced to interview evidence and workflow.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^REQ-[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "linkedWorkflowCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Must", "Should", "Later"]
+        },
+        "releaseTarget": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "Confirmed", "Needs decision"]
+        },
+        "sourceRef": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sourceDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "confirmingPerson": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "acceptanceCriteria": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "exceptionNotes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "linkedFollowUpCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "code", "title", "statement", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "FollowUpItem": {
+      "title": "FollowUpItem",
+      "description": "Open question, assumption, conflict, or resolved decision linked to a record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[QAC]-[0-9]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["Question", "Assumption", "Conflict"]
+        },
+        "linkedCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "targetDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "Resolved", "Deferred"]
+        },
+        "answer": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "code", "kind", "question", "status", "createdAt", "updatedAt"]
+    },
+    "ApprovedRevision": {
+      "title": "ApprovedRevision",
+      "description": "Immutable approved client specification snapshot and sign-off evidence.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "approverName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "approverRole": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "approvedDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "approvalEvidence": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "deferrals": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "effectiveScope": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "markdownSnapshot": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "version", "approverName", "approvedDate", "markdownSnapshot", "createdAt"]
+    },
+    "ChangeRequest": {
+      "title": "ChangeRequest",
+      "description": "Post-approval change request log item.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requestReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "affectedRequirements": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "impact": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["Pending", "Approved", "Deferred", "Rejected"]
+        },
+        "approver": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "resultingRevision": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "requestReason", "decision", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents isolated by userId."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Root specification projects owned by authenticated developers/analysts."
+    },
+    "/projects/{projectId}/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/TopicResponse" },
+      "description": "Guided interview discovery topic answers and branch confirmations."
+    },
+    "/projects/{projectId}/interviews/{interviewId}": {
+      "schema": { "$ref": "#/entities/InterviewRecord" },
+      "description": "Client interview session records."
+    },
+    "/projects/{projectId}/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/WorkflowRecord" },
+      "description": "Essential client workflows and exception recovery paths."
+    },
+    "/projects/{projectId}/accessRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/AccessRule" },
+      "description": "Role-based access matrix rows."
+    },
+    "/projects/{projectId}/requirements/{reqId}": {
+      "schema": { "$ref": "#/entities/Requirement" },
+      "description": "Testable requirements register items."
+    },
+    "/projects/{projectId}/followUps/{followUpId}": {
+      "schema": { "$ref": "#/entities/FollowUpItem" },
+      "description": "Open questions, assumptions, conflicts, and decisions."
+    },
+    "/projects/{projectId}/revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/ApprovedRevision" },
+      "description": "Immutable approved client specification snapshots."
+    },
+    "/projects/{projectId}/changes/{changeId}": {
+      "schema": { "$ref": "#/entities/ChangeRequest" },
+      "description": "Post-approval change requests."
+    }
+  }
+}

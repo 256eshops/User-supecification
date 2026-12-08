@@ -1,0 +1,264 @@
+Client Requirements App
+Project plan and interview playbook
+Test the client interview process before committing to the app. Start with two or three real software projects. Use the same interview guide, record what each client confirms, and ask a developer who missed the meetings to review the handoff. Build the first release around the parts of that process that help the team reach agreement and prevent avoidable rework.
+1. Goal and first milestone
+The app should guide developers from a client’s initial idea to a user requirements specification that the client can read and approve. The developer needs to learn who will use the application, how their work should flow, which rules apply, what can go wrong, and how the client will tell whether the application works. The specification should make this information easy for an engineer to use when planning the system.
+First milestone. Complete one client-approved specification and hand it to an engineer who missed the interviews. The engineer should be able to start the system design, identify the remaining technical decisions, and give an initial estimate with stated assumptions.
+Initial users. Start with developers or analysts who lead discovery for small software teams. Include at least one person who does the work the client wants to improve and give a named client representative authority to approve the scope.
+Responsibilities
+Role	Responsibility
+Project lead	Owns the plan, selects pilot projects, and decides what enters the first release.
+Interviewer	Prepares the meeting, captures evidence, drafts requirements, and keeps follow-ups moving.
+Client process owner and users	Show how work happens, explain exceptions, and check the proposed workflows.
+Client approver	Confirms scope, settles business decisions, and approves a named revision.
+Engineering reviewer	Checks whether the approved material supports design and estimation. Records technical questions and their owners.
+On a small project, one person may act as project lead and interviewer. Assign the engineering review to someone who did not attend the interviews whenever possible.
+2. Product development sequence and roadmap
+Use these stages to take the requirements app from the initial brief to a decision on the first build. The app’s primary users are developers and analysts. Include the clients who answer their questions and approve the resulting specifications when gathering evidence.
+Stage	Work for the requirements app	What must be ready
+1. Define the project brief	Agree whose work should improve, which problem to investigate, and the time and resources available for a pilot.	A short brief, a project lead, and two or three candidate pilot projects.
+2. Identify customer needs	Interview developers and clients. Observe one real discovery session and review recent handoffs to find where decisions or details were missed.	A map of the current client-to-engineer journey and a ranked list of needs tied to specific examples.
+3. Set target specifications	Turn needs into metrics and provisional targets. For example, aim for every confirmed launch requirement to have a source and a testable acceptance criterion.	A short list of measures, target values, and how to collect the evidence. Use the pilot measures in section 7.
+4. Generate concepts	Review existing ways of working and generate several approaches. Consider a guided interview, a client questionnaire with follow-up, or structured capture from meeting notes.	A shortlist of concepts showing who does the work and how each approach addresses the main needs.
+5. Select a concept	Compare each concept with the team’s current process. Use the same criteria for each, then combine useful parts and record why the team chose one to test.	A chosen concept, comparison evidence, and the assumptions that still need a test.
+6. Test the concept	Let real developers and clients use a simple prototype in a realistic discovery task. Observe completion, check the resulting specification, and ask what caused difficulty.	Observed results against the targets, client corrections, and an independent engineering review.
+7. Plan development	Refine the final specifications using test results. Estimate build and operating costs. Decide whether to proceed, revise and retest, or pause.	An agreed first-release scope, a cost and effort estimate, and a plan for the next build or test.
+The supplied product development slide shows stages 2 through 7. Its first stage is cropped. This plan uses a project brief as the starting point.
+Lab sessions and proposed four-week schedule
+Draft targets after Session 1 and use them to compare concepts in Session 2. Refine them in Session 3 for the minimum viable product (MVP), the smallest release that delivers the core benefit. Adjust the schedule for client availability.
+Session and timing	Lab focus	Task and output
+Session 1
+Week 1	Needs and journey	Interview and observe users. Map the journey from client conversation to handoff and record where gaps occur.
+Session 2
+Week 2	Concepts and selection	Compare ideas with the current workflow using the draft targets. Record which concept to test and what you combined or improved.
+Session 3
+Week 2	MVP and targets	Agree the smallest useful scope for the test. Refine target values and write what the prototype must demonstrate.
+Sessions 4 to 6
+Weeks 3 and 4	Prototype, hypotheses, and test	Rehearse with a shared worksheet or guided form. Test with client teams, record results, and revise the weak steps.
+Session 7
+End of week 4	Decide	Review results and cost. Record the decision, the first-release scope or retest plan, and who owns the next step.
+Reserve time for an interviewer, two or three client teams, and an independent engineering reviewer. Keep shared records and allow time between sessions for clients to correct drafts.
+How to compare concepts
+Compare each alternative with the current process on interviewer effort, coverage of exceptions, traceability to sources, ease of client review, and cost. Rate each criterion as better, similar, or worse. Use Appendix E to record your reasoning, choice, and remaining assumptions.
+3. Run the client interview
+Before the meeting
+•	Ask for a sample form, report, spreadsheet, message, or screen. Use redacted copies and agree where to keep notes and who needs access.
+•	Identify a person who performs the work, someone who handles exceptions, and the approver. Bring in the records, finance, or integration owner for the part they control.
+•	Tell the client what the discussion will produce. Share the priority topics and ask them to bring one recent case from beginning to end.
+During the meeting
+For a 60-minute opening call, allow about 10 minutes for the problem and goal, 25 minutes for a real case, 15 minutes for rules and exceptions, and 10 minutes to read back decisions and agree follow-ups. Schedule a shorter second session when technical or operational details need a different participant.
+Opening question. “Think of the last time this work was done. Who started it, what did they do first, and what happened next?”
+Follow the case as the client tells it. Ask what each person sees, what they enter, and how the next person knows it is their turn. Ask for one difficult case and walk through it with the same level of detail. When the client asks for something broad such as a dashboard, ask what decision they need to make from it and request an example.
+Read-back question. “I have the request going to the supervisor once it is submitted. If the supervisor sends it back, who can edit it and where should it go next?”
+After the meeting
+Record the date, participants, and sources such as a redacted form or a confirmed meeting note. Send a short recap with the decisions reached and each open question, its owner, and the date it is needed. Invite corrections before approval. Where two people give different accounts, record both and ask the person with decision authority to settle the issue.
+4. Core interview question bank
+Apply the core topics to every project. Follow the examples the client gives and use the branch questions where the answer changes scope or behaviour. For a topic that does not apply, record the reason and who confirmed it.
+Problem and success
+•	What problem prompted this project? Who feels it most, and what do they do today?
+•	What change would make the first release worthwhile? How do you measure it today, and what target would you accept?
+Capture. Current process, pain point, observable baseline if available, intended outcome, and the person who will check it.
+First release and boundaries
+•	Which tasks must someone be able to complete on launch day?
+•	Which tasks, teams, locations, or channels can wait? What work will people continue to do outside the application?
+Capture. In-scope tasks, exclusions, later requests, expected users and locations, budget or dates that affect scope, and the approver.
+Users, access, and ownership
+•	Who starts, performs, approves, or audits the work?
+•	For each role, what records can they see, create, change, approve, delete, or export? What happens when someone is transferred or leaves?
+Capture. Roles, access by action and record group, account creation and removal, delegation, and the person who owns access decisions.
+Main journeys and exception paths
+•	Show me a recent case. What starts it, what information must be present, who does each step, and what signals completion?
+•	What happens if information is missing, a request is rejected, another person edits it at the same time, or the user cancels partway through?
+Capture. Trigger, starting conditions, actors, steps, information exchanged, state changes, successful outcome, exception outcomes, and recovery steps.
+Business rules and outputs
+•	How do you decide what is valid, who qualifies, which price applies, or who needs to approve it?
+•	Which notices, receipts, reports, or exports do people use? What decision does each one support?
+Capture. Rule owner, calculations and thresholds, exceptions, report fields and filters, recipients, timing, and sample outputs.
+Data, records, and migration
+•	What records do you create or use? Which details are required, where do they come from, and which system or person can correct them?
+•	Which existing records should move into the new system? How will staff recognise duplicates or confirm the import was correct?
+Capture. Record types and relationships, required fields, references, ownership, sensitive fields, retention and deletion expectations, and the migration scope.
+Interfaces and dependencies
+•	Which outside systems or services must exchange information with the application? Who owns each relationship?
+•	When should they send or receive information? What must staff see or do if a service is delayed, unavailable, or sends conflicting information?
+Capture. System owner, data and direction of exchange, timing, evidence of success, failure handling, and dependencies with unresolved access.
+Devices, performance, and continuity
+•	Where will people use the application? Which devices, languages, accessibility needs, or internet conditions matter?
+•	How many people or records should it handle at busy times? Which actions need a response within an agreed time, and how long could the organisation manage without the system?
+•	If data is lost or an account is misused, what must staff be able to restore or investigate?
+Capture. Supported usage conditions, expected volume, measurable speed and availability needs, offline tasks, audit needs, recovery targets, and who will test them.
+Launch, support, and acceptance
+•	Who will test the key workflows using realistic cases? What result would they accept for each one?
+•	What must happen before launch, including training, data checks, and support? Who decides whether it is ready?
+Capture. Release sequence, launch dependencies, test scenarios and owners, training, support contacts, approval authority, and version to be approved.
+Follow-up questions that depend on the project
+When the client mentions	Ask next
+Payments or subscriptions	When can the system confirm a payment? What should happen on a pending, failed, duplicated, or late payment? Who handles refunds and mismatches?
+Bookings or limited stock	When is a resource reserved and released? If two people want it at once, which request takes priority? Can staff override that rule?
+Approvals or multiple branches	Who approves in each branch? When can approval be delegated or escalated? Which roles may see records across branches?
+Imported records	Which source is authoritative if records conflict? Which fields need cleaning, and how will someone reconcile counts and sample records after transfer?
+Limited connectivity	Which steps should work offline? What happens when the same record changes on two devices before they reconnect?
+Confidential data	Who needs each sensitive field for their work? What can be exported, how long should records be retained, and who owns the decision?
+Notifications and external services	What should be sent, to whom and when? How will staff know delivery failed or a reply is late? What will they do next?
+5. Turn answers into testable requirements
+Start with what the client said and identify the result they expect. Write one behaviour, rule, or quality target per requirement. Use a stable ID so the same item can be traced from the interview through approval, design, and testing. Record its priority and link it to the source and workflow.
+•	Describe the behaviour. Name the actor, starting condition, action or event, and expected result. Give each exception its own criterion or related requirement.
+•	Make the test observable. Use “Given”, “When”, and “Then” for behaviour. For a quality target, state the measure and the conditions under which it applies. Ask the owner to confirm any threshold.
+•	Record priority and confirmation. Use Must for a launch requirement, Should for an important item that can follow, and Later for a future release. Use Draft, Confirmed, or Needs decision to show the evidence behind each statement.
+•	Keep unknowns visible. Give each open question, assumption, or conflict an ID, owner, target date, and link to the affected requirements. Record the answer and who confirmed it.
+Worked example from a studio booking project
+In this fictional case, the studio manager confirms that bookings require a verified deposit. The manager still needs to decide how long the studio should hold a slot while payment is pending.
+Record	Example
+Source and workflow	INT-02, note 4. Studio manager. WF-01, reserve and pay for a session.
+REQ-012, Must	When the payment provider confirms the correct deposit for an active reservation, the system confirms the booking and sends the customer a receipt.
+Acceptance test	Given a pending reservation with an active hold, when the expected deposit is confirmed for that reservation, then its status changes to Confirmed and the customer receives a receipt.
+Related exception	Given the provider reports Pending, the reservation stays Awaiting payment. The customer sees that payment is pending. See Q-007 for the hold expiry.
+Q-007, open	How long does an unpaid hold last, and what should staff do if money arrives after expiry? Owner is the studio manager. Resolve before confirming the complete booking flow.
+The client can confirm REQ-012 while Q-007 remains open. The complete booking workflow still needs a decision on expiry and late payment before it is ready for sign-off.
+Example of a quality requirement. The studio and developer could agree that the availability search returns results within two seconds in 95 of 100 searches, using the agreed peak workload and device. Record those test conditions and have the client confirm the target before including it in the baseline.
+6. Prepare, approve, and hand off the specification
+Contents of the client specification
+Section	Include
+Project and scope	Problem, expected outcomes, success measures, client contacts, first-release scope, exclusions, and constraints.
+Users and workflow	Roles and permissions, main journeys, alternate paths, states, exceptions, and recovery actions.
+Requirements	Stable IDs, behaviour and business rules, priority, acceptance criteria, confirmation status, and links to interview evidence.
+Data and dependencies	Records and ownership, required outputs, retention decisions, migration scope, external systems, and delayed or failed exchanges.
+Operating requirements	Devices, accessibility, locations, volume and speed, access and audit needs, recovery, and support expectations.
+Delivery and decisions	Launch and testing arrangements, risks and open items, revision history, and approval of the exact specification version.
+Review and approval
+•	The interviewer checks the draft against the notes and flags unanswered topics. Each critical workflow must have an actor, a successful path, exception handling, and acceptance criteria.
+•	The process owner checks that the workflow and rules reflect how the team intends to operate. The approver confirms scope and resolves launch-blocking business decisions.
+•	Record the approved revision, approving person, date, and approval evidence. Where a decision is formally deferred, record its impact, owner, and due date.
+•	Log changes requested after approval. Identify the affected requirement IDs, review the effect on scope and delivery with the client, and obtain approval for the revised baseline.
+What engineering should receive
+Give the engineering reviewer the approved specification, redacted examples, and the decision log. Use the table to check whether the handoff contains the inputs needed to prepare a system design.
+Inputs from discovery	What they support in system design
+Roles, actions, record ownership, and visibility	Access and permission model, account lifecycle, and audit expectations.
+Workflow steps, states, rules, and failure paths	Screen and service responsibilities, state transitions, and error handling.
+Records, relationships, volumes, and migration needs	Data model, storage estimates, migration plan, and controls for record quality.
+External services, data boundaries, and failure handling	Integration contracts, retry and reconciliation behaviour, and ownership of service issues.
+Measurable usage, accessibility, and recovery targets	Platform choices, capacity planning, operational design, and verification.
+Requirements, priorities, and acceptance criteria	Delivery estimates, implementation sequence, and a test plan linked to requirements.
+During the handoff, ask the engineer to name the main actors, describe a key workflow, and point to the evidence for each important decision. Record any missing business information as a follow-up. Assign technical design decisions to the engineer and carry them forward with their constraints.
+7. Pilot and measure the result
+Choose two or three active projects. Include a straightforward workflow and one with an integration, legacy records, or a complex approval. Use the same interview record and scoring method for each case.
+Write a prediction before testing, such as “Guided follow-ups will uncover more workflow exceptions before sign-off.” Observe a developer using the prototype with a real client. Record what they complete, where they need help, and what changes after feedback.
+Measure	How to record it
+Coverage of discovery topics	Divide the number of topics with a confirmed answer or an agreed reason for being inapplicable by the total number of core topics and triggered branches. Include unanswered topics in the total.
+Evidence and testability	Count confirmed first-release requirements with both a source and an observable acceptance criterion. Divide by all confirmed first-release requirements.
+Gaps found at handoff	Count new business questions from the independent engineer that prevent design or a credible estimate. Mark the topic and why it was missed.
+Time and effort	Record working days from first interview to approval plus interviewer time for meetings, drafting, and revisions. Note periods spent waiting for a client decision.
+Revisions after approval	Record the number and cause of scope changes. Note which were newly requested and which exposed a requirement missed during discovery.
+Use a recent comparable project or a credible baseline if there is one. With a small pilot, compare the case notes alongside the numbers. Record where a question prevented a late change and where the guide added effort without improving the result.
+Decision to proceed. Proceed when two pilot cases produce client-approved specifications that an independent engineer can use, critical business details have been resolved or formally deferred, and each approved Must requirement has a source and acceptance criterion. If a case fails the handoff, fix the guide and repeat the affected part before committing to the build.
+8. Plan the first release
+Translate the manual steps into a first release once the pilot shows which ones developers repeat on most projects. Judge each capability by the work it should help the developer finish.
+Capability to plan	First-release acceptance check
+Guided interview	A developer can work through core topics, open relevant follow-ups, capture the source of an answer, and return to an unfinished interview.
+Follow-up and decision tracking	Any unanswered question or conflict can be linked to a workflow or requirement, assigned to an owner, and closed with evidence.
+Requirements register	Each requirement keeps its ID, priority, status, source, and test criteria through review and revision.
+Review and export	The team can produce an editable client specification, see open items in a draft, and retrieve the exact approved revision later.
+Project access	Interview records and exports are available to authorised participants for that project. A different project’s records stay outside their access.
+Plan later work from observed demand. A client questionnaire may help when interview attendance is difficult. Assisted drafting may save time when the same notes are repeatedly rewritten. Treat suggested requirements as drafts and require a person to check the source and confirm each one.
+Development decision
+Use the test results to agree the final scope and acceptance targets. Compare build effort, operating costs, and support time with expected use and measured time saved. Record assumptions, the decision to proceed, retest, or pause, and who owns the next step. If proceeding, replay a pilot case and run one new project before wider rollout.
+Start the pilot. Choose a live project with an available approver. Copy the templates below, gather one example of the work, and schedule the first interview with the people who handle it.
+Appendix A. Project intake and interview record
+Copy the intake table once per project and the meeting record once per interview. Label each interview with a short ID such as INT-01.
+Project intake
+Field	Working notes
+Project, organisation, and client contact	
+Problem and current process	
+Expected outcome, baseline, and target	
+First-release scope and exclusions	
+User groups, process owner, and approver	
+Budget, timing, and known dependencies	
+Sample forms, reports, screenshots, or policies	
+Interview record
+Field	Working notes
+Interview ID, date, and participants	
+Workflow or case discussed	
+Evidence reviewed and source references	
+Confirmed facts and decisions	
+Questions, assumptions, and conflicts	
+Corrections to check and next meeting	
+Appendix B. Workflow and permission records
+Use one workflow record for each task the client considers essential to the first release. Give it a stable ID such as WF-01.
+Workflow record
+Field	Working notes
+Workflow ID, name, and owner	
+Trigger and conditions needed to start	
+People, roles, data, and systems involved	
+Main steps and who performs each one	
+Statuses and transition conditions	
+Failure, cancellation, or repeat attempts	
+Recovery, escalation, and fallback	
+Successful outcome and evidence of completion	
+Related requirements and follow-up IDs	
+Access record
+Add a row for each role and record group where access differs. Write any limits or exceptions in the last column.
+Role	Records or area	Allowed actions	Conditions and exceptions
+			
+			
+			
+Appendix C. Requirement and follow-up records
+Requirement record
+Field	Working notes
+Requirement ID, title, and linked workflow	
+Statement and expected outcome	
+Priority, release, and confirmation status	
+Source, date, and confirming person	
+Acceptance criteria and exceptions	
+Dependencies or open decisions	
+Follow-up and decision log
+Use this log for open questions, assumptions, conflicts, and decisions. Link each entry to the affected record. Close it when the answer and source are recorded.
+ID and linked record	Question or decision needed	Owner and target date	Status, answer, and evidence
+			
+			
+			
+			
+Change after approval
+Request and reason	Affected requirements and impact	Decision, approver, and revision
+		
+		
+Appendix D. Approval, handoff, and pilot record
+Approval record
+Field	Working notes
+Project and specification revision	
+Approver, role, and approval date	
+Approval evidence, such as email or meeting note	
+Agreed deferrals, impacts, owners, and dates	
+Effective scope and any conditions of approval	
+Engineering handoff
+Field	Working notes
+Reviewer and review date	
+Handed-over documents and evidence	
+Business gaps found and owner	
+Technical decisions to make and owner	
+Ready for design or follow-up required	
+Pilot scorecard
+Project	Topics resolved / total	Requirements with source and test	Blocking gaps at handoff	Days to approval and effort
+				
+				
+				
+Appendix E. Concept selection and development decision
+Comparison against the current process
+Describe the reference process in the first row. For each concept, record how it compares on the agreed criteria, with the evidence or assumption behind the judgement.
+Concept or reference	Needs addressed and evidence	Trade-offs and choice
+Current process		
+		
+		
+		
+Prototype test record
+Hypothesis	Task and target	Observed result and revision
+		
+		
+		
+Next build or retest decision
+Field	Working notes
+Test evidence and final scope	
+Build effort and operating costs	
+Expected usage, time saved, and assumptions	
+Proceed, revise and retest, or pause	
+Next deliverable, owner, and review date	
+

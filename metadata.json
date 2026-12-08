@@ -1,0 +1,6 @@
+{
+  "name": "Specwright — Client Requirements & Specification Workbench",
+  "description": "Structured client interview playbook, workflow mapper, testable requirements register, and engineering handoff specification builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
